@@ -1,0 +1,67 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+
+<h1 class="mb-2 mt-3">Edit your list</h1>
+<form action="/listings/<%= data._id %>?_method=PUT" method="POST" class="needs-validation" novalidate enctype="multipart/form-data">
+  <div class="mb-5">
+    <input
+    type="text"
+    placeholder="title"
+    name="title"
+    value="<%=data.title%>"
+    class="form-control"
+    required
+
+  />
+   <div class="valid-feedback">
+     Nice Title Added!
+    </div>
+    <div class="invalid-feedback">
+     Please write a title
+    </div>
+  
+  </div>
+
+  <div class="mb-5">
+  <input
+    name="description"
+    value="<%= data.description %>"
+   
+    
+    class="form-control"
+  ></input>
+  </div>
+   <div class="mb-5">
+  <input
+    placeholder="Enter price"
+    name="price"
+    type="number"
+    value="<%= data.price %>"
+    class="form-control"
+  /></div>
+  <div class="mb-5">
+  <input
+  name="image"
+    type="file"
+    placeholder="Enter image url"
+    class="form-control"
+  /></div>
+  <div class="mb-5">
+  <input
+    type="text"
+    name="location"
+    placeholder="Enter location"
+    class="form-control"
+    value="<%= data.location%>"
+  /></div>
+  <div class="mb-5">
+  <input
+    type="text"
+    name="country"
+    placeholder="Enter your country name"
+    value="<%= data.country%> "
+    class="form-control"
+  /></div>
+  <button class="btn btn-success" onclick="this.disabled=true; this.form.submit();">submit</button>
+</form>
+
+<br />

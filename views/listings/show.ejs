@@ -1,0 +1,116 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+<div class="show-listings">
+  <div class="row mt-4 d-flex flex-column">
+    <div class="col-lg-6 img-container">
+      <h1>
+        <%= data.title%>
+      </h1>
+      <img src="<%= data.image.url %>" alt="Listing Image" />
+    </div>
+    <% if (data.owner && data.owner.username) {%>
+      <h4>Own By:<%=data.owner.username %> </h4>
+    <%}else{%>
+      <h4>Saleem shigri ❓</h4>
+      <% } %>
+    
+    <div class="col-lg-6">
+
+      <p>
+        <%= data.description %>
+      </p>
+      <p>₹<%= data.price%>
+      </p>
+      <p>
+        <%= data.location %>
+      </p>
+      <p>
+        <%= data.country %>
+      </p>
+
+      <% if(currUser && currUser._id.equals(data.owner._id)) {%>
+        <a href="/listings/<%= data._id %>/edit" class="btn btn-success"> Edit </a>
+        
+      <form action="/listings/<%= data._id %>?_method=delete" method="POST" class="d-inline">
+        <button class="btn btn-danger">Delete</button>
+      </form>
+     
+        <% } %>
+    </div>
+    <div class="mb-4">
+      <%if(currUser) {%>
+      <form action="/listings/<%=data._id%>/reviews" method="post" class="needs-validation" novalidate>
+        <br>
+        <h3>Leave Your review</h3>
+       <label for="rating" class="form-label">Rating</label> 
+    <fieldset class="starability-heartbeat">
+
+    <input type="radio" id="first-rate1" name="reviews[rating]" value="1" checked >
+    <label for="first-rate1">1 star</label>
+
+    <input type="radio" id="first-rate2" name="reviews[rating]" value="2">
+    <label for="first-rate2">2 stars</label>
+
+    <input type="radio" id="first-rate3" name="reviews[rating]" value="3">
+    <label for="first-rate3">3 stars</label>
+
+    <input type="radio" id="first-rate4" name="reviews[rating]" value="4">
+    <label for="first-rate4">4 stars</label>
+
+    <input type="radio" id="first-rate5" name="reviews[rating]" value="5">
+    <label for="first-rate5">5 stars</label>
+  </fieldset>
+        <div>
+
+          <label for="form-label" id="comments"></label>
+          <textarea class="form-control mb-3 " id="comments" name="reviews[comments]" required rows="10"></textarea>
+          <div class="valid-feedback">
+            Looks good!
+          </div>
+          <div class="invalid-feedback">
+            Write Your comments
+          </div>
+        </div>
+        <button class="btn btn-outline-dark mb-4">Submit</button>
+        
+      </form>
+      <% } %>
+    </div>
+    
+
+    <h2>All Reviews</h2>
+
+    <div class="row">
+      <% for(let review of data.reviews){ %>
+
+
+
+        <div class="col-6 mb-4">
+
+          <div class="card  ms-3 mt-3" >
+            <div class="card-body">
+              <h5 class="card-title"><%=review.author.username || "Saleem shigri"%></h5>
+                   <p class="starability-result" data-rating="<%= review.rating %>">
+     <%= review.rating %> 
+  </p>
+
+              <p class="card-text">Reviews: <%= review.comments %>
+              </p>
+            
+            
+              </p>
+             
+            <form class="b-3" action="/listings/<%= data._id %>/reviews/<%= review._id %>?_method=delete" method="post">
+              <button class="btn btn-dark">Delete</button>
+            </form>
+            </div>
+          </div>
+        </div>
+    
+    <% } %></div>
+
+
+
+  </div>
+
+  <br />
+  </div>

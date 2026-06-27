@@ -1,0 +1,133 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container-body {
+  flex: 1  !important;  
+  width: 98%;
+ margin: auto !important;
+}
+.navbar {
+  height: 5rem;
+  background: white;
+}
+.fa-compass {
+  font-size: 2rem;
+  color: #fe424d;
+}
+.nav-link {
+  color: #222222 !important;
+}
+
+/* Footer */
+.f-info-links a {
+  text-decoration: none;
+  color: #222;
+}
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+.f-info {
+  display: flex;
+  background: white;
+  height: 8rem !important;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.f-info-social,
+.f-info-links,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.f-info-social i {
+  margin-right: 1.4rem;
+  font-size: 1.3rem;
+}
+
+/* //card */
+.i-image{
+  border-radius: 0.8rem !important;
+  width:100%;
+  height:15rem;
+  object-fit:cover;
+}
+.listing-card {
+  border: none !important;
+  margin: auto !important;
+  width: 18rem !important;
+  
+}
+.card{
+  border: none !important;
+}
+.main-listings{
+  width: 100% !important;
+  align-items: flex-start !important;
+}
+.card-img-top {
+  border-radius: 1rem;
+  width: 100% !important;
+  object-fit: cover !important;
+  border-radius: 1rem;
+}
+
+/* Sho?w  */
+.listings-link {
+  text-decoration: none;
+  width: 15rem !important;
+}
+.listing-card{
+  
+  
+  width: 15rem !important;
+}
+.cards-body{
+width: 15rem !important;
+padding: none;
+}
+.card-img-overlay {
+  opacity: 0;
+}
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: white;
+  transition: ease-in-out 0.3s;
+}
+/*  */
+
+.img-container img{
+  height: 25rem;
+  width: 40rem;
+  /* overflow: hidden; */
+  background-position: center !important;
+  object-fit: cover !important;
+  background-size: contain !important;
+  margin-bottom: 1rem;
+  border-radius: 1rem !important  ;
+} 
+/* //review */
+.fa-heart{
+  position: absolute;
+  left: 15.6rem;
+  top: 1rem;
+  font-size: 1.4rem;
+  color: #fffdfd;
+}
+.fa-heart:hover{
+  color:#fe424d;
+
+}
+
+.show-listings{
+  width: 90% !important;
+  margin: auto !important;
+
+}

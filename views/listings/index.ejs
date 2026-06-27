@@ -1,0 +1,31 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+ 
+
+    
+  <div class="row row-cols-lg-6 row-cols-md-3 row-cols-1 g-3 main-listings  " style="margin-left: 2px;" >
+    
+
+  <% for(let i of result){ %>
+    <div class="col">
+    <a href="/listings/<%- i._id %>" class="listings-link">
+     
+        <div class="card  " > 
+         <i class="fa-regular fa-heart"></i>
+        <img src="<%= i.image.url %>" class=" i-image " alt="Listing-image" />
+
+        <div class="cards-body" style="width: 100% !important;"> 
+          <strong style="width: 100% !important;"><%= i.title %></strong>
+          <p>₹<%= i.price.toLocaleString("en-PK") %></p>
+        </div>
+   
+    </div>
+    </a>
+    </div>
+  <% } %>
+
+
+</div>
+
+
+ 
+  
